@@ -1,0 +1,30 @@
+[package]
+name = "burn-model-import-from-pytorch"
+version = "0.1.0"
+edition = "2021"
+license = "MIT OR Apache-2.0"
+description = "Import pre-trained PyTorch model weights into Burn and run inference"
+readme = "README.md"
+
+[[bin]]
+name = "import-pytorch"
+path = "src/bin/import_pytorch.rs"
+
+[[bin]]
+name = "import-safetensors"
+path = "src/bin/import_safetensors.rs"
+
+[[bin]]
+name = "convert-to-burnpack"
+path = "src/bin/convert_to_burnpack.rs"
+
+[[bin]]
+name = "import-burnpack"
+path = "src/bin/import_burnpack.rs"
+
+[dependencies]
+burn = { version = "0.16", features = ["ndarray", "dataset", "vision"] }
+burn-store = { version = "0.16", features = ["std", "pytorch", "safetensors", "burnpack"], default-features = false }
+clap = { version = "4", features = ["derive"] }
+log = "0.4"
+env_logger = "0.11"

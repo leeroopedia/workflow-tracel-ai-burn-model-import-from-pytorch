@@ -1,0 +1,4 @@
+# Requirements for the PyTorch training/export script
+torch>=2.0
+torchvision>=0.15
+safetensors>=0.4
